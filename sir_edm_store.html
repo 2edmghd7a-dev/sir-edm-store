@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="SIR EDM STORE - متجر خدمات السوشيال ميديا">
+<title>SIR EDM STORE</title>
+<style>
+:root{--gold:#e8bd55;--bg:#090909;--panel:#151515;--muted:#aaa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font-family:Tahoma,Arial,sans-serif}
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #292929;position:sticky;top:0;background:#090909ee;z-index:5}
+.logo{font-weight:900;font-size:22px;color:var(--gold);letter-spacing:1px}
+nav a{color:#ddd;text-decoration:none;margin:0 10px;font-size:14px}
+.hero{text-align:center;padding:75px 20px 55px;background:radial-gradient(ellipse at top,#382a0d 0%,#090909 65%)}
+.hero h1{font-size:clamp(32px,6vw,56px);margin:0 0 15px}.hero h1 span{color:var(--gold)}
+.hero p{color:#c5c5c5;line-height:1.9;margin:0 auto 25px;max-width:620px}
+.btn{display:inline-block;background:var(--gold);color:#111;padding:12px 22px;border:0;border-radius:9px;font-weight:bold;text-decoration:none;cursor:pointer}
+section{padding:42px 7%}.section-title{text-align:center;margin-bottom:28px}.section-title h2{color:var(--gold);margin-bottom:8px}.section-title p{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid #292929;border-radius:15px;padding:22px;text-align:center}
+.card .emoji{font-size:34px}.card h3{margin:12px 0 8px}.card p{color:var(--muted);font-size:13px;line-height:1.7}
+.price{color:var(--gold);font-weight:bold;font-size:21px;margin:15px 0}
+.card button{width:100%}
+.order{max-width:650px;margin:auto;background:var(--panel);padding:25px;border:1px solid #292929;border-radius:15px}
+label{display:block;margin:14px 0 7px;color:#ddd;font-size:14px}
+input,select,textarea{width:100%;padding:13px;background:#0c0c0c;border:1px solid #393939;border-radius:8px;color:white;font:inherit}
+textarea{min-height:85px;resize:vertical}
+.note{font-size:12px;color:var(--muted);line-height:1.8;margin-top:15px}
+footer{text-align:center;padding:25px;color:#888;border-top:1px solid #292929;font-size:13px}
+#status{margin-top:15px;color:var(--gold);line-height:1.8}
+@media(max-width:600px){header{padding:16px 5%;flex-wrap:wrap;gap:12px}nav a{margin:0 5px;font-size:12px}section{padding:35px 5%}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">SIR EDM STORE</div>
+  <nav><a href="#services">الخدمات</a><a href="#order">اطلب الآن</a></nav>
+</header>
+<main>
+<section class="hero">
+  <h1>مرحباً بك في <span>SIR EDM STORE</span></h1>
+  <p>متجرك لخدمات السوشيال ميديا في مكان واحد. اختر الخدمة المناسبة واطّلع على التفاصيل قبل إرسال طلبك.</p>
+  <a class="btn" href="#services">اكتشف الخدمات</a>
+</section>
+
+<section id="services">
+  <div class="section-title"><h2>خدماتنا</h2><p>اختر المنصة لمعرفة تفاصيل الخدمة</p></div>
+  <div class="grid">
+    <article class="card"><div class="emoji">📸</div><h3>Instagram</h3><p>خدمات الحسابات والمحتوى والترويج.</p><button class="btn" onclick="choose('Instagram')">اختيار الخدمة</button></article>
+    <article class="card"><div class="emoji">🎵</div><h3>TikTok</h3><p>خدمات دعم المحتوى وزيادة الوصول.</p><button class="btn" onclick="choose('TikTok')">اختيار الخدمة</button></article>
+    <article class="card"><div class="emoji">📘</div><h3>Facebook</h3><p>خدمات الصفحات والمحتوى والترويج.</p><button class="btn" onclick="choose('Facebook')">اختيار الخدمة</button></article>
+    <article class="card"><div class="emoji">▶️</div><h3>YouTube</h3><p>خدمات القنوات والمحتوى والترويج.</p><button class="btn" onclick="choose('YouTube')">اختيار الخدمة</button></article>
+  </div>
+</section>
+
+<section id="order">
+  <div class="section-title"><h2>إرسال طلب</h2><p>املأ البيانات وسنتواصل معك لتأكيد التفاصيل</p></div>
+  <form class="order" id="orderForm">
+    <label for="platform">المنصة</label>
+    <select id="platform" required><option value="">اختر المنصة</option><option>Instagram</option><option>TikTok</option><option>Facebook</option><option>YouTube</option></select>
+    <label for="service">نوع الخدمة</label>
+    <select id="service" required><option value="">اختر الخدمة</option><option>ترويج محتوى</option><option>إدارة صفحة أو قناة</option><option>تصميم محتوى</option><option>استشارة نمو الحساب</option></select>
+    <label for="link">رابط الحساب أو المحتوى</label>
+    <input id="link" type="url" placeholder="https://..." required>
+    <label for="quantity">الكمية أو تفاصيل الطلب</label>
+    <input id="quantity" type="text" placeholder="اكتب التفاصيل المطلوبة" required>
+    <label for="contact">وسيلة التواصل</label>
+    <input id="contact" type="text" placeholder="اسم المستخدم أو رقم التواصل" required>
+    <button class="btn" style="width:100%;margin-top:20px" type="submit">إرسال الطلب</button>
+    <div id="status" role="status"></div>
+    <p class="note">هذا النموذج تجريبي ولا يرسل الطلبات إلى خادم. لا تدخل كلمات المرور أو رموز التحقق أو بيانات الدفع هنا. لا يتم الدفع من خلال هذا الموقع حالياً.</p>
+  </form>
+</section>
+</main>
+<footer>© 2026 SIR EDM STORE — جميع الحقوق محفوظة</footer>
+<script>
+function choose(platform){
+  document.getElementById('platform').value=platform;
+  document.getElementById('order').scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('orderForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  document.getElementById('status').textContent='تم تجهيز بيانات طلبك على هذه الصفحة فقط. هذا نموذج تجريبي ولا يتم إرسال الطلب فعلياً.';
+});
+</script>
+</body>
+</html>
